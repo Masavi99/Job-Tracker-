@@ -46,10 +46,10 @@ npm run preview
 
 This project uses Tailwind CSS v4 via the Vite plugin.
 
-vite.config.* includes:
-@tailwindcss/vite
-src/index.css includes:
-@import "tailwindcss";
+- vite.config.* includes:
+- @tailwindcss/vite
+- src/index.css includes:
+- @import "tailwindcss";
 
 
 ### Data Storage
@@ -60,16 +60,17 @@ Jobs are saved in the browser using localStorage under the key:
 
 Clearing your browser storage will remove saved jobs.
 
-Project Structure (high-level)
-src/App.tsx — app layout, state, filtering
-src/types.ts — TypeScript types
-src/hooks/useLocalStorage.ts — localStorage hook
-src/components/* — UI components (form, filters, list, card)
+## Project Structure (high-level)
+
+- src/App.tsx — app layout, state, filtering
+- src/types.ts — TypeScript types
+- src/hooks/useLocalStorage.ts — localStorage hook
+- src/components/* — UI components (form, filters, list, card)
 ### Roadmap / Ideas
-Kanban board view (drag & drop by status)
-CSV import/export
-Auth + cloud sync (e.g., Supabase/Firebase)
-Stats dashboard (applications/week, conversion rates)
-Tags, reminders, follow-up dates
-License
+- Kanban board view (drag & drop by status)
+- CSV import/export
+- Auth + cloud sync (e.g., Supabase/Firebase)
+- Stats dashboard (applications/week, conversion rates)
+- Tags, reminders, follow-up dates
+
 
