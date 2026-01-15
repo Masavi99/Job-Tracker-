@@ -1,75 +1,77 @@
-# React + TypeScript + Vite
+# Job Tracker (React + Vite + TypeScript + Tailwind CSS v4)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple job application tracker built with React and Vite. Add jobs, search/filter by status, edit entries, delete entries, and persist everything in `localStorage`.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Create job entries (company, title, status, link, notes)
+- Search across company/title/notes
+- Filter by status (Wishlist, Applied, Interview, Offer, Rejected)
+- Edit and delete jobs
+- Persistent storage using `localStorage`
+- Responsive UI with Tailwind CSS v4
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- React + TypeScript
+- Vite
+- Tailwind CSS v4 (`@tailwindcss/vite`)
 
-Note: This will impact Vite dev & build performances.
+## Getting Started
 
-## Expanding the ESLint configuration
+### Prerequisites
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Node.js (LTS recommended)
+- npm
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Install
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+```bash
+npm install
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Run locally
+npm run dev
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Vite will print a local URL (usually http://localhost:5173).
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Build for production
+npm run build
+
+Preview production build
+npm run preview
+
+Tailwind (v4) Setup Notes
+
+This project uses Tailwind CSS v4 via the Vite plugin.
+
+vite.config.* includes:
+@tailwindcss/vite
+src/index.css includes:
+@import "tailwindcss";
+Data Storage
+
+Jobs are saved in the browser using localStorage under the key:
+
+jobs
+
+Clearing your browser storage will remove saved jobs.
+
+Project Structure (high-level)
+src/App.tsx — app layout, state, filtering
+src/types.ts — TypeScript types
+src/hooks/useLocalStorage.ts — localStorage hook
+src/components/* — UI components (form, filters, list, card)
+Roadmap / Ideas
+Kanban board view (drag & drop by status)
+CSV import/export
+Auth + cloud sync (e.g., Supabase/Firebase)
+Stats dashboard (applications/week, conversion rates)
+Tags, reminders, follow-up dates
+License
+
+MIT (or replace with your preferred license)
+
+
+If you tell me your **repo name** and whether you want screenshots/roadmap/hosting instructions (GitHub Pages/Vercel/Netlify), I can tailor the README to match exactly.
 ```
